@@ -4,6 +4,7 @@ import { StatusAlert } from "../components/StatusAlert";
 import { useProductsManager } from "../hooks/useProductsManager";
 
 export const ProductsPage = () => {
+  // El hook reúne el estado y las acciones que se repartirán entre los componentes.
   const {
     products,
     selectedProduct,
@@ -21,6 +22,7 @@ export const ProductsPage = () => {
     dismissFeedback,
   } = useProductsManager();
 
+  // className contiene utilidades de Tailwind para diseño, colores y espaciado.
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
@@ -40,6 +42,7 @@ export const ProductsPage = () => {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 space-y-6">
+        {/* Renderizado condicional: cada alerta aparece solo cuando hay un mensaje. */}
         {error && (
           <StatusAlert
             type="error"
@@ -57,6 +60,8 @@ export const ProductsPage = () => {
           />
         )}
 
+        {/* En pantallas grandes el formulario y la lista comparten una cuadrícula;
+            en pantallas pequeñas se muestran uno debajo del otro. */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <section
             ref={formContainerRef}
@@ -70,6 +75,7 @@ export const ProductsPage = () => {
             />
           </section>
 
+          {/* El id seleccionado permite resaltar la tarjeta que se está editando. */}
           <section className="lg:col-span-8">
             <ProductList
               products={products}

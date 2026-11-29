@@ -1,3 +1,4 @@
+// Las funciones opcionales permiten reutilizar la alerta con o sin acciones.
 interface StatusAlertProps {
   type: "error" | "success";
   message: string;
@@ -13,6 +14,7 @@ export const StatusAlert = ({
 }: StatusAlertProps) => {
   const isError = type === "error";
 
+  // El tipo determina los colores; role="alert" anuncia el mensaje al lector de pantalla.
   return (
     <div
       role="alert"
@@ -25,6 +27,7 @@ export const StatusAlert = ({
       <p className="font-medium">{message}</p>
 
       <div className="flex items-center gap-2">
+        {/* && muestra el botón solo si hay error y se proporcionó la acción. */}
         {isError && onRetry && (
           <button
             type="button"

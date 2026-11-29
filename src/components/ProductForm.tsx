@@ -7,6 +7,7 @@ import {
 } from "../data/productFormConfig";
 import type { Product, ProductFormValues } from "../types/product.types";
 
+// Las props son los datos y funciones que la página entrega al formulario.
 interface ProductFormProps {
   selectedProduct: Product | null;
   isMutating: boolean;
@@ -20,9 +21,12 @@ export const ProductForm = ({
   onSubmitProduct,
   onCancelEdit,
 }: ProductFormProps) => {
+  // La referencia apunta al input real sin provocar renderizados al cambiar.
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const isEditing = Boolean(selectedProduct);
 
+  // Formik mantiene los valores, errores y campos visitados.
+  // enableReinitialize actualiza el formulario si cambia el producto seleccionado.
   const formik = useFormik<ProductFormValues>({
     initialValues: selectedProduct
       ? {
@@ -36,6 +40,7 @@ export const ProductForm = ({
     enableReinitialize: true,
     validationSchema: productValidationSchema,
     onSubmit: async (values, helpers) => {
+      // Los campos numéricos pueden llegar como texto desde el formulario.
       const normalizedValues: ProductFormValues = {
         ...values,
         price: Number(values.price),
@@ -43,19 +48,22 @@ export const ProductForm = ({
       };
 
       const success = await onSubmitProduct(normalizedValues);
+      // Conservamos los datos si falla la petición para que se puedan corregir o reintentar.
       if (success) {
         helpers.resetForm({ values: INITIAL_PRODUCT_VALUES });
       }
     },
   });
 
-  // Efecto para enfocar el input principal al entrar en modo edición
+  // Al seleccionar un producto para editar, enfocamos el campo de nombre.
   useEffect(() => {
     if (selectedProduct) {
       nameInputRef.current?.focus();
     }
   }, [selectedProduct]);
 
+  // keyof limita field a nombres de campos existentes. Solo marcamos el campo
+  // como erróneo cuando se ha visitado y Formik ha registrado un error.
   const inputClass = (field: keyof ProductFormValues) => {
     const hasError = formik.touched[field] && Boolean(formik.errors[field]);
     return `w-full rounded-lg border px-3 py-2 text-sm outline-none transition ${
@@ -65,6 +73,7 @@ export const ProductForm = ({
     }`;
   };
 
+  // noValidate desactiva la validación nativa para mostrar los mensajes de Yup.
   return (
     <form
       onSubmit={formik.handleSubmit}
@@ -94,7 +103,8 @@ export const ProductForm = ({
         )}
       </div>
 
-      {/* Nombre */}
+      {/* Campo controlado por Formik: value refleja el estado, onChange lo actualiza
+          y onBlur marca el campo como visitado para mostrar su error. */}
       <div>
         <label
           htmlFor="name"
@@ -118,7 +128,7 @@ export const ProductForm = ({
         )}
       </div>
 
-      {/* Precio y Stock */}
+      {/* Precio y stock usan el mismo patrón de estado y errores que el nombre. */}
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label
@@ -164,7 +174,7 @@ export const ProductForm = ({
         </div>
       </div>
 
-      {/* Categoría */}
+      {/* Las opciones se generan desde la lista compartida de categorías. */}
       <div>
         <label
           htmlFor="category"
@@ -191,7 +201,7 @@ export const ProductForm = ({
         )}
       </div>
 
-      {/* Descripción */}
+      {/* La descripción también muestra el error después de visitar el campo. */}
       <div>
         <label
           htmlFor="description"
@@ -216,7 +226,7 @@ export const ProductForm = ({
         )}
       </div>
 
-      {/* Botón Submit */}
+      {/* Evitamos envíos repetidos mientras Formik o la API procesan la operación. */}
       <button
         type="submit"
         disabled={formik.isSubmitting || isMutating}

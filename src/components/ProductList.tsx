@@ -2,6 +2,7 @@ import { LoadingSpinner } from "./LoadingSpinner";
 import { ProductCard } from "./ProductCard";
 import type { Product } from "../types/product.types";
 
+// La lista recibe los datos y los manejadores desde la página.
 interface ProductListProps {
   products: Product[];
   selectedProductId: string | null;
@@ -19,11 +20,14 @@ export const ProductList = ({
   onEdit,
   onDelete,
 }: ProductListProps) => {
+  // Los retornos anticipados evitan mostrar la lista mientras carga o está vacía.
   if (isLoading) {
     return <LoadingSpinner message="Consultando catálogo de productos..." />;
   }
 
   if (products.length === 0) {
+    // map transforma cada producto en una tarjeta; key permite a React identificarla
+    // entre renderizados aunque cambie la posición de los elementos.
     return (
       <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
         <p className="text-base font-semibold text-slate-700">

@@ -1,8 +1,10 @@
 import * as Yup from "yup";
 import type { ProductFormValues } from "../types/product.types";
 
+// Vite expone al código del navegador las variables de entorno con prefijo VITE_.
 export const API_PRODUCTS_URL = import.meta.env.VITE_PRODUCTS_URL;
 
+// as const conserva los valores literales y evita modificar esta lista.
 export const PRODUCT_CATEGORIES = [
   "hardware",
   "perifericos",
@@ -10,6 +12,7 @@ export const PRODUCT_CATEGORIES = [
   "accesorios",
 ] as const;
 
+// Valores que usa el formulario al crear un producto o reiniciarse.
 export const INITIAL_PRODUCT_VALUES: ProductFormValues = {
   name: "",
   description: "",
@@ -18,6 +21,9 @@ export const INITIAL_PRODUCT_VALUES: ProductFormValues = {
   stock: 1,
 };
 
+// Yup reúne las reglas y mensajes de error que Formik aplicará al formulario.
+// trim elimina espacios en los extremos durante la validación; price debe ser
+// positivo y stock debe ser un entero no negativo.
 export const productValidationSchema = Yup.object({
   name: Yup.string()
     .trim()

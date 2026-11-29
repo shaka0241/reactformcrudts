@@ -1,3 +1,4 @@
+// El signo ? indica que el mensaje es opcional; se usa uno por defecto.
 interface LoadingSpinnerProps {
   message?: string;
 }
@@ -5,6 +6,7 @@ interface LoadingSpinnerProps {
 export const LoadingSpinner = ({
   message = "Cargando productos...",
 }: LoadingSpinnerProps) => {
+  // role y aria-live permiten anunciar el estado a lectores de pantalla.
   return (
     <div
       role="status"

@@ -1,5 +1,6 @@
 import type { Product } from "../types/product.types";
 
+// Cada tarjeta recibe un producto y comunica las acciones a su componente padre.
 interface ProductCardProps {
   product: Product;
   isSelected: boolean;
@@ -15,6 +16,7 @@ export const ProductCard = ({
   onEdit,
   onDelete,
 }: ProductCardProps) => {
+  // Las clases condicionales resaltan la tarjeta seleccionada para edición.
   return (
     <article
       className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm transition ${
@@ -38,6 +40,7 @@ export const ProductCard = ({
         </p>
       </div>
 
+      {/* toFixed muestra dos decimales; ?? usa 0 solo si stock es null o undefined. */}
       <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
         <div>
           <p className="text-lg font-extrabold text-slate-900">
@@ -48,6 +51,7 @@ export const ProductCard = ({
           </p>
         </div>
 
+        {/* Las funciones de flecha pasan este producto al pulsar, no al renderizar. */}
         <div className="flex items-center gap-2">
           <button
             type="button"
